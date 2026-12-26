@@ -146,11 +146,14 @@
     border-bottom: 0.5pt dotted #CBD5E1;
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
+    gap: 10pt;
     font-size: 10.2pt;
   }
   .toc-list li:last-child { border-bottom: none; }
   .toc-sec { font-weight: 600; color: #0F172A; }
-  .toc-desc { color: #475569; font-size: 9.6pt; }
+  .toc-desc { color: #475569; font-size: 9.4pt; flex: 1; text-align: right; margin-right: 10pt; }
+  .toc-pg { font-weight: 700; color: #1E3A8A; min-width: 44pt; text-align: right; white-space: nowrap; }
 
   /* Chapter & Section Headings */
   .chapter-break { page-break-before: always; }
@@ -362,20 +365,20 @@
   </div>
 
   <div class="editorial-note">
-    <strong>Core Executive Conclusion:</strong> Zippto Night Owl (00:00–04:00 IST) demonstrates genuine customer repeat demand (85.72% repeat rate) and strong operational delivery times (80.31% on-time), yet generates a net loss of <strong>-₹751,693</strong> (<strong>-₹25.62 per night order</strong> versus <strong>+₹94.88 per day order</strong>) because store volume averages 32.17 orders/night against a 50.14 break-even threshold. Unconditional free delivery lifted night order frequency by +14.85% without detectable improvements in night conversion or conditional basket size, reduced night variable contribution by -33.13% (-₹12.73 per assigned user), and saw weekly lift generally decline to -0.03% by Week 8. Zippto should immediately discontinue blanket free delivery, suspend overnight hours in Hyderabad and Gurugram (assuming ₹2,300/store-night costs are avoidable), and test minimum-order-value (MOV) pricing hypotheses in Bengaluru and Mumbai.
+    <strong>Core Executive Conclusion:</strong> Zippto Night Owl (00:00–04:00 IST) shows a high observed repeat-order rate (85.72%) and strong operational delivery times (80.31% on-time), yet generates a net loss of <strong>-₹751,693</strong> (<strong>-₹25.62 per night order</strong> versus <strong>+₹94.88 per day order</strong>) because store volume averages 32.17 orders/night against a 50.14 break-even threshold. Unconditional free delivery lifted night order frequency by +14.85% with no statistically significant improvements in night conversion or conditional basket size detected, reduced night variable contribution by -33.13% (-₹12.73 per assigned user), and saw weekly lift generally decline to -0.03% by Week 8. Zippto should immediately discontinue blanket free delivery, suspend overnight hours in Hyderabad and Gurugram (assuming ₹2,300/store-night costs are avoidable), and test minimum-order-value (MOV) pricing hypotheses in Bengaluru and Mumbai.
   </div>
 
   <div class="toc-box">
     <div class="toc-title">Table of Contents</div>
     <ul class="toc-list">
-      <li><span class="toc-sec">Executive Memorandum · CFO Decision Memo</span><span class="toc-desc">Standalone 1-page recommendation, evidence &amp; decision rule</span></li>
-      <li><span class="toc-sec">Chapter 1 · Data Intelligence, Hygiene &amp; Audit</span><span class="toc-desc">Timezone normalization, city mapping, deduplication &amp; refund linkage</span></li>
-      <li><span class="toc-sec">Chapter 2 · Night Owl Unit Economics &amp; Break-Even</span><span class="toc-desc">Margin waterfall, 912 store-nights, zero-order costs &amp; city P&amp;L</span></li>
-      <li><span class="toc-sec">Chapter 3 · Free Delivery Experiment Readout (M4)</span><span class="toc-desc">Randomisation balance, ITT outcomes, novelty decay &amp; cannibalisation</span></li>
-      <li><span class="toc-sec">Chapter 4 · Customer Behaviour &amp; Strategic Roadmap</span><span class="toc-desc">Retention cohort structure, pricing hypotheses &amp; risk controls</span></li>
-      <li><span class="toc-sec">Appendix A · The 12 Business Questions &amp; SQL Parity</span><span class="toc-desc">Validated answer table reconciled across Python and SQLite</span></li>
-      <li><span class="toc-sec">Appendix B · Store-Level Night Economics</span><span class="toc-desc">Complete 16-store performance, break-even &amp; 56-vs-57 day sensitivity</span></li>
-      <li><span class="toc-sec">Appendix C · System Architecture &amp; AI Governance</span><span class="toc-desc">SQLite vs. DuckDB distinction, dashboard deployment &amp; AI log summary</span></li>
+      <li><span class="toc-sec">Executive Memorandum · CFO Decision Memo</span><span class="toc-desc">Standalone 1-page recommendation, evidence &amp; decision rule</span><span class="toc-pg">Page 2</span></li>
+      <li><span class="toc-sec">Chapter 1 · Data Intelligence, Hygiene &amp; Audit</span><span class="toc-desc">Timezone normalization, city mapping, deduplication &amp; refund linkage</span><span class="toc-pg">Page 3</span></li>
+      <li><span class="toc-sec">Chapter 2 · Night Owl Unit Economics &amp; Break-Even</span><span class="toc-desc">Margin waterfall, 912 store-nights, zero-order costs &amp; city P&amp;L</span><span class="toc-pg">Page 4</span></li>
+      <li><span class="toc-sec">Chapter 3 · Free Delivery Experiment Readout (M4)</span><span class="toc-desc">Randomisation balance, ITT outcomes, novelty decay &amp; cannibalisation</span><span class="toc-pg">Page 6</span></li>
+      <li><span class="toc-sec">Chapter 4 · Customer Behaviour &amp; Strategic Roadmap</span><span class="toc-desc">Repeat-order metrics, pricing hypotheses &amp; risk controls</span><span class="toc-pg">Page 9</span></li>
+      <li><span class="toc-sec">Appendix A · The 12 Business Questions &amp; SQL Parity</span><span class="toc-desc">Validated answer table reconciled across Python and SQLite</span><span class="toc-pg">Page 10</span></li>
+      <li><span class="toc-sec">Appendix B · Store-Level Night Economics</span><span class="toc-desc">Complete 16-store performance, break-even &amp; 56-vs-57 day sensitivity</span><span class="toc-pg">Page 11</span></li>
+      <li><span class="toc-sec">Appendix C · System Architecture &amp; AI Governance</span><span class="toc-desc">SQLite vs. DuckDB distinction, dashboard deployment &amp; AI log summary</span><span class="toc-pg">Page 11</span></li>
     </ul>
   </div>
 
@@ -397,7 +400,7 @@
     </div>
 
     <div class="memo-decision">
-      <strong>Decision:</strong> Zippto should <strong>immediately discontinue unconditional free delivery on Night Owl</strong> and suspend midnight operations in Hyderabad and Gurugram, while testing a targeted minimum-order-value (MOV) pricing structure in Bengaluru and Mumbai before committing permanent capital to 00:00–04:00 IST operations. While Night Owl shows high repeat usage (85.72%) and strong on-time execution (80.31% vs. 66.58% day), the vertical runs at a <span class="neg">-₹751,693 net loss</span> and <strong>every city is unprofitable at night</strong> after ₹2,300/store-night fixed operating costs.
+      <strong>Decision:</strong> Zippto should <strong>immediately discontinue unconditional free delivery on Night Owl</strong> and suspend midnight operations in Hyderabad and Gurugram, while testing a targeted minimum-order-value (MOV) pricing structure in Bengaluru and Mumbai before committing permanent capital to 00:00–04:00 IST operations. While Night Owl shows an 85.72% observed repeat-order rate and strong on-time execution (80.31% vs. 66.58% day), the vertical runs at a <span class="neg">-₹751,693 net loss</span> and <strong>every city is unprofitable at night</strong> after ₹2,300/store-night fixed operating costs.
     </div>
 
     <table>
@@ -422,22 +425,22 @@
     <h2>Three Strongest Pieces of Evidence</h2>
     <ul>
       <li><strong>1. Structural Unit-Economics &amp; Break-Even Deficit:</strong> Across 912 post-launch store-nights (16 night stores × 57 days through 23 Nov, including 16 zero-order nights on 23 Nov costing ₹36,800), Night Owl generated ₹1,345,907 variable margin (+₹45.87/order) against ₹2,097,600 fixed store cost, yielding <span class="neg">-₹751,693 net loss (-₹25.62/order)</span> vs. <span class="pos">+₹94.88/order</span> by day. Actual volume (<strong>32.17</strong> orders/store-night) trails the <strong>50.14</strong> break-even threshold; all four cities lose money at night—Bengaluru (-₹5.61/order, 44.17/night), Mumbai (-₹13.36, 39.36), Gurugram (-₹55.24, 22.98), and Hyderabad (-₹56.49, 22.20).</li>
-      <li><strong>2. Free Delivery Eroded Variable Margin Without Detectable Conversion or AOV Gains:</strong> Across eight complete weeks (28 Sep–22 Nov) plus a partial 23 Nov observation covering <strong>42,000 experiment-assigned customers</strong> (21,098 treatment, 20,902 control), free delivery lifted night order frequency by <strong>+14.85%</strong> (0.7467 vs. 0.6501, p=0.0002) with no daytime cannibalisation (p=0.2651). However, <strong>no statistically significant improvement in night conversion was detected</strong> (21.53% vs. 21.18%, +0.35 pp, p=0.3773) and conditional night AOV showed no significant difference (₹475.54 vs. ₹474.54, p=0.7003). Waiving delivery fees dropped variable CM/order from ₹59.13 to ₹34.43, cutting <span class="neg">night variable CM/user by -₹12.73</span> (-33.13%, p=0.0002).</li>
-      <li><strong>3. Weekly Lift Generally Declined Across Weeks 1–8:</strong> Weekly relative order lift was <strong>generally declining, with rebounds in Weeks 4 and 6</strong>—moving from <strong>+36.57%</strong> (Week 1) and <strong>+27.19%</strong> (Week 2) to a <strong>Week 8 point estimate of -0.03% (95% CI: -7.4% to +7.8%)</strong> (slope -4.26 pp/week, p=0.0022), signaling fading novelty rather than durable demand.</li>
+      <li><strong>2. Free Delivery Eroded Variable Margin Without Detectable Conversion or AOV Gains:</strong> Across eight complete weeks (28 Sep–22 Nov) plus a partial 23 Nov observation covering <strong>42,000 experiment-assigned customers</strong> (21,098 treatment, 20,902 control), free delivery lifted night order frequency by <strong>+14.85%</strong> (0.7467 vs. 0.6501, p=0.0002) with no statistically significant evidence of daytime cannibalisation detected (p=0.2651). However, <strong>no statistically significant improvement in night conversion was detected</strong> (21.53% vs. 21.18%, +0.35 pp, p=0.3773) and conditional night AOV showed no significant difference (₹475.54 vs. ₹474.54, p=0.7003). Waiving delivery fees corresponded to an observed treatment–control difference of -₹24.70/order in variable CM (₹34.43 vs. ₹59.13), cutting <span class="neg">night variable CM/user by -₹12.73</span> (-33.13%, p=0.0002).</li>
+      <li><strong>3. Weekly Lift Generally Declined Across Weeks 1–8:</strong> Weekly relative order lift was <strong>generally declining, with rebounds in Weeks 4 and 6</strong>—moving from <strong>+36.57%</strong> (Week 1) and <strong>+27.19%</strong> (Week 2) to a <strong>Week 8 point estimate of -0.03% (95% CI: -7.4% to +7.8%)</strong> (slope -4.26 pp/week, p=0.0022), signaling fading novelty rather than sustained lift.</li>
     </ul>
 
     <div class="memo-two-col">
       <div>
         <h2>Financial Implications</h2>
         <ul>
-          <li>Ending blanket fee waivers restores ~₹24.70/order in variable margin (reducing break-even from 66.8 to ~38.9 orders/night at control fee economics).</li>
+          <li>The observed treatment–control gap in variable contribution is -₹24.70/night order (₹34.43 vs. ₹59.13; -₹12.73/user ITT); ending waivers removes the fee subsidy (control economics require ~38.9 vs. 66.8 orders/night).</li>
           <li>Suspending Hyderabad (-₹285,900) and Gurugram (-₹289,422) night hours eliminates <strong>76.5% (₹575,322)</strong> of night losses, <em>assuming the ₹2,300/store-night cost is avoidable when overnight shifts close</em>, while retaining Bengaluru and Mumbai nearest break-even.</li>
         </ul>
       </div>
       <div>
         <h2>Main Business Risks</h2>
         <ul>
-          <li><strong>Repeater Churn:</strong> Removing free delivery may reduce frequency among the 85.72% repeat night cohort.</li>
+          <li><strong>Repeater Churn:</strong> Removing free delivery may reduce frequency among the 85.72% observed repeat-order night cohort.</li>
           <li><strong>Combined-Profit Drag:</strong> Keeping low-volume night shifts open reduces combined company contribution (standalone daytime orders earn +₹94.88/order, +₹13.70M total).</li>
           <li><strong>Baseline Skew Caveat:</strong> Minor pre-launch activity imbalance (+1.05 pp, SMD=+0.031) exists, though adjusted OLS sensitivity confirms results hold.</li>
         </ul>
@@ -918,8 +921,8 @@
         <th class="num">Free Delivery / User</th>
         <th class="num">Control / User</th>
         <th class="num">Rel Lift (%)</th>
-        <th>95% CI (%)</th>
-        <th class="num">p-value</th>
+        <th>95% CI (Percentile Boot.)</th>
+        <th class="num">p-value (Centered Boot.)</th>
       </tr>
     </thead>
     <tbody>
@@ -944,7 +947,10 @@
   </div>
 
   <p>
-    <strong>Daytime Cannibalisation &amp; Sensitivity Check:</strong> Across all 42,000 experiment-assigned users, daytime order frequency was slightly higher in treatment (3.4539 vs. 3.4213 orders/user; +0.0326, 95% CI: -0.0263 to +0.0895, +0.95%, p=0.2651). An exploratory Heteroskedasticity-Consistent (HC1) Ordinary Least Squares (OLS) regression adjusting for baseline pre-launch activity and order frequency confirms no negative substitution (+0.0368 day orders/user, SE=0.0232, p=0.1121; +0.0967 night orders/user, p=1.59e-10; +0.1335 total orders/user, p=1.29e-06).
+    <strong>Daytime Cannibalisation &amp; Sensitivity Check:</strong> Across all 42,000 experiment-assigned users, daytime order frequency was slightly higher in treatment (3.4539 vs. 3.4213 orders/user; +0.0326, 95% CI: -0.0263 to +0.0895, +0.95%, p=0.2651). An exploratory Heteroskedasticity-Consistent (HC1) Ordinary Least Squares (OLS) regression adjusting for baseline pre-launch activity and order frequency is consistent with no statistically significant negative substitution (+0.0368 day orders/user, SE=0.0232, p=0.1121; +0.0967 night orders/user, p=1.59e-10; +0.1335 total orders/user, p=1.29e-06).
+  </p>
+  <p class="footnote">
+    <em>Week 7 Statistical Method Note:</em> In the weekly novelty table, 95% CIs are uncentered percentile bootstrap intervals on the ratio <code>100 × (boot_t − boot_c) / boot_c</code> (2,000 replicates, seed 20261035), whereas p-values use a mean-centered two-sided bootstrap test on <code>boot_diff</code> (closely matching Welch’s t-test, e.g., Week 7 Welch p=0.0620 vs. bootstrap p=0.0630). Because the centered null test exceeds 0.05 while the uncentered ratio 2.5th percentile sits at +0.2%, Week 7 is classified as non-significant at α=0.05.
   </p>
 
   <h2>3.4 What Does This Mean for the Business?</h2>
@@ -956,9 +962,9 @@
   <div class="chapter-break"></div>
   <h1 class="chapter"><span class="chapter-num">Chapter 4</span>Customer Behaviour &amp; Strategic Roadmap</h1>
 
-  <h2>4.1 Customer Stickiness &amp; Operational Execution</h2>
+  <h2>4.1 Observed Repeat-Order Behaviour &amp; Operational Execution</h2>
   <p>
-    Although Night Owl is currently unprofitable, the underlying product fills a genuine customer need. Across the 8,968 customers who placed at least one delivered night order since launch, <strong>7,687 (85.72%) placed two or more night orders</strong>. Furthermore, Night Owl achieved <strong>80.31% on-time delivery</strong> (compared with 66.58% during daytime congestion), confirming strong overnight courier reliability—even though night refund rates are modestly higher (2.72% vs. 1.81%).
+    Although Night Owl is currently unprofitable, the service shows an <strong>85.72% observed repeat-order rate</strong> among active night buyers (7,687 of 8,968 customers who placed at least one delivered night order since launch placed two or more night orders; note this 8-week observation does not prove permanent habit formation). Furthermore, Night Owl achieved <strong>80.31% on-time delivery</strong> (compared with 66.58% during daytime congestion), confirming strong overnight courier reliability—even though night refund rates are modestly higher (2.72% vs. 1.81%).
   </p>
 
   <table class="keep-together">
@@ -971,9 +977,9 @@
     </thead>
     <tbody>
       <tr>
-        <td>Night Repeat Rate (2+ night orders / 1+ night orders)</td>
+        <td>Observed Night Repeat-Order Rate (2+ / 1+ night orders)</td>
         <td class="num pos">85.72%</td>
-        <td>7,687 repeaters out of 8,968 active night buyers; strong habit stickiness</td>
+        <td>7,687 repeaters out of 8,968 active night buyers over the 8-week launch period</td>
       </tr>
       <tr>
         <td>Night On-Time Delivery % vs. Day On-Time %</td>
@@ -995,7 +1001,7 @@
 
   <h2>4.2 Recommended Strategic Roadmap</h2>
   <ol>
-    <li><strong>Immediately End Unconditional Free Delivery:</strong> Restoring standard delivery fees returns unit variable margin toward control economics (~₹59/order), lowering break-even volume by over 40% relative to free-delivery orders.</li>
+    <li><strong>Immediately End Unconditional Free Delivery:</strong> The observed treatment–control difference in variable contribution per night order is -₹24.70/order (₹34.43 treatment vs. ₹59.13 control, alongside the -₹12.73/user ITT variable contribution impact). Removing the fee waiver eliminates this subsidy on future orders, though realized post-test margins will depend on subsequent demand and basket mix (at control economics, break-even is ~38.9 orders/night vs. 66.8 under treatment).</li>
     <li><strong>Suspend Overnight Shifts in Hyderabad &amp; Gurugram:</strong> Concentrating night operations in Bengaluru and Mumbai removes ₹575,322 (76.5%) of night losses—<em>assuming the ₹2,300/store-night operating cost is avoidable when overnight shifts close</em>.</li>
     <li><strong>Test MOV-Gated Pricing Hypotheses (Bengaluru &amp; Mumbai Only):</strong> Conduct a 4–6 week controlled test of <em>proposed hypothesis</em> thresholds (such as waiving delivery fees only on orders ≥ ₹650–₹700) paired with midnight snack/convenience bundles to lift AOV above ₹475. These thresholds are experimental hypotheses, not established results.</li>
     <li><strong>Apply the Proposed Decision Rule Before Scaling:</strong> Re-expand night hours or fee waivers only if a steady-state controlled experiment demonstrates positive incremental variable contribution per assigned user versus paid-delivery control (with a 95% confidence interval excluding zero), ≥ ₹55 variable contribution per night order, and ≥ 50 orders/store-night across 4+ consecutive post-novelty weeks.</li>

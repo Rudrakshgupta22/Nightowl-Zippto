@@ -66,11 +66,11 @@ Reported p-values are unadjusted for multiple outcome comparisons; primary outco
 | Week 4 | `2026-10-19` to `2026-10-25` | Yes | 0.0904 (`1,908`) | 0.0790 (`1,652`) | **+14.42%** (`+6.3%` to `+23.3%`) | `0.0005` |
 | Week 5 | `2026-10-26` to `2026-11-01` | Yes | 0.0883 (`1,863`) | 0.0801 (`1,675`) | **+10.19%** (`+2.6%` to `+19.0%`) | `0.0140` |
 | Week 6 | `2026-11-02` to `2026-11-08` | Yes | 0.0917 (`1,934`) | 0.0815 (`1,703`) | **+12.51%** (`+4.2%` to `+21.0%`) | `0.0030` |
-| Week 7 | `2026-11-09` to `2026-11-15` | Yes | 0.0880 (`1,856`) | 0.0819 (`1,711`) | **+7.47%** (`+0.2%` to `+16.5%`) | `0.0630` |
+| Week 7 | `2026-11-09` to `2026-11-15` | Yes | 0.0880 (`1,856`) | 0.0819 (`1,711`) | **+7.47%** (`+0.2%` to `+16.5%`, uncentered ratio percentile CI) | `0.0630` (mean-centered boot; Welch `0.0620`) |
 | Week 8 | `2026-11-16` to `2026-11-22` | Yes | 0.0842 (`1,777`) | 0.0843 (`1,761`) | **-0.03%** (`-7.4%` to `+7.8%`) | `0.9925` |
 | Nov 23 (Partial) | `2026-11-23` (1 day) | **No** | 0.0000 (`0`) | 0.0000 (`0`) | N/A (0 delivered night orders) | — |
 
-- **Trend**: Linear regression across Weeks 1–8 yields a slope of **-4.26 pp/week** (`R² = 0.814`, `p = 0.0022`). Relative lift was **generally declining, with rebounds in Weeks 4 and 6**, reaching a **Week 8 point estimate of -0.03% with a 95% CI of -7.4% to +7.8%**.
+- **Trend**: Linear regression across Weeks 1–8 yields a slope of **-4.26 pp/week** (`R² = 0.814`, `p = 0.0022`). Relative lift was **generally declining, with rebounds in Weeks 4 and 6**, reaching a **Week 8 point estimate of -0.03% with a 95% CI of -7.4% to +7.8%**. Note on Week 7: the 95% CI (`+0.2% to +16.5%`) is an uncentered percentile bootstrap on the relative ratio (`2,000` draws, seed `20261035`), whereas `p = 0.0630` uses a mean-centered two-sided bootstrap test on `boot_diff` (matching Welch's `p = 0.0620`); under the null test Week 7 is non-significant at α = 0.05.
 - **Why declining lift suggests novelty but does not prove it**: Free delivery order rate fell from `0.1084` (W1) to `0.0842` (W8) while control stayed stable (`0.0794` to `0.0843`), which is consistent with a **novelty effect** (early promotional excitement wearing off). However, a declining lift curve alone does not *prove* pure novelty because other mechanisms can produce the same pattern: (a) organic awareness / word-of-mouth catch-up in control (`0.0789` → `0.0843`), (b) intertemporal demand pull-forward or stockpiling in Weeks 1–2, or (c) promotional fatigue / exhaustion of price-elastic night occasions.
 
 ---
@@ -82,4 +82,4 @@ Reported p-values are unadjusted for multiple outcome comparisons; primary outco
   - `day_orders_per_user` diff: `+0.0368` (`SE = 0.0232`, `p = 0.1121`) — still non-significant and slightly positive.
   - `night_orders_per_user` diff: `+0.0967` (`SE = 0.0151`, `p = 1.59e-10`).
   - `total_orders_per_user` diff: `+0.1335` (`SE = 0.0276`, `p = 1.29e-06`).
-- **Conclusion**: We find **no evidence that free night delivery cannibalised daytime orders**; the `+0.0966` night-order lift appears incremental to total order volume. However, we cannot rule out tiny negative substitution smaller than the confidence interval lower bound (`-0.026` day orders/user).
+- **Conclusion**: No statistically significant evidence of daytime cannibalisation was detected (`+0.0326` unadjusted, `p = 0.2651`; `+0.0368` HC1 OLS adjusted, `p = 0.1121`), which is consistent with no statistically significant negative substitution. However, we cannot rule out tiny negative substitution smaller than the confidence interval lower bound (`-0.026` day orders/user).
