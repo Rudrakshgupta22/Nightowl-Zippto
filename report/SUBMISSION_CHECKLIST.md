@@ -2,8 +2,8 @@
 
 | # | Deliverable | Artifact / Verification | Status |
 |---:|---|---|---|
-| 1 | **Public GitHub repository** | Local git repo initialized on `main` with `.gitignore`, clean commit, no secrets or Windows paths (`app.py`, `requirements.txt`, `src/`, `analysis/`, `sql/`, `tests/`, `data/cleaned/`, `report/`). **Action required:** Create public GitHub repo, add remote, and `git push -u origin main`. | Local Ready (Push Pending) |
-| 2 | **Public live dashboard** | [app.py](file:///d:/nightowl/app.py) + [requirements.txt](file:///d:/nightowl/requirements.txt) + [.streamlit/config.toml](file:///d:/nightowl/.streamlit/config.toml) verified locally (`26/26` tests + HTTP `200 ok` health check). **Action required:** Deploy from GitHub to Streamlit Community Cloud and test in an incognito browser. | Local Verified (Cloud Deploy Pending) |
+| 1 | **Public GitHub repository** | [https://github.com/Rudrakshgupta22/Nightowl-Zippto](https://github.com/Rudrakshgupta22/Nightowl-Zippto) (`main` branch, clean commit, no secrets or Windows paths) | Complete |
+| 2 | **Public live dashboard** | [https://nightowl-zipto.streamlit.app/](https://nightowl-zipto.streamlit.app/) ([app.py](file:///d:/nightowl/app.py), `26/26` tests + local HTTP `200 ok` verified) | Complete |
 | 3 | **Public report PDF** | [report/FINAL_PROJECT_SUMMARY.pdf](file:///d:/nightowl/report/FINAL_PROJECT_SUMMARY.pdf) & [report/FINAL_PROJECT_SUMMARY.md](file:///d:/nightowl/report/FINAL_PROJECT_SUMMARY.md) | Complete |
 | 4 | **All 12 answer queries** | [sql/03_questions.sql](file:///d:/nightowl/sql/03_questions.sql), [src/questions.py](file:///d:/nightowl/src/questions.py), [report/ANSWERS.md](file:///d:/nightowl/report/ANSWERS.md), [report/ANSWER_VALIDATION.md](file:///d:/nightowl/report/ANSWER_VALIDATION.md) (`12/12` Python == SQL) | Complete |
 | 5 | **Data quality documentation** | [report/DATA_QUALITY_REPORT.md](file:///d:/nightowl/report/DATA_QUALITY_REPORT.md), [report/DATA_DICTIONARY.md](file:///d:/nightowl/report/DATA_DICTIONARY.md), [DECISIONS.md](file:///d:/nightowl/DECISIONS.md) | Complete |

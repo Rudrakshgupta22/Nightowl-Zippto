@@ -8,7 +8,8 @@ Zippto launched **Night Owl** (00:00–04:00 IST rapid delivery across 16 night-
 
 This project answers 12 core business questions, audits and cleans 340,249 raw order records, builds a reconciled unit-economics engine incorporating fixed store-night operating costs (`₹2,300/store-night`, including zero-order nights), delivers a rigorous statistical experiment readout, provides a 1-page CFO decision memo, and ships an interactive 7-page Streamlit Business Intelligence dashboard.
 
-**Live Dashboard:** `[Pending Streamlit Community Cloud deployment — see Deployment section below]`
+**Live Dashboard:** [https://nightowl-zipto.streamlit.app/](https://nightowl-zipto.streamlit.app/)  
+**GitHub Repository:** [https://github.com/Rudrakshgupta22/Nightowl-Zippto](https://github.com/Rudrakshgupta22/Nightowl-Zippto)
 
 ---
 
