@@ -1,0 +1,13 @@
+Question number,Business question,Answer,Unit,SQL query reference,Validation status
+1,Delivered orders after cleaning (all 16 weeks),"316,981",orders,sql/03_questions.sql#Q1,PASS (Python == SQL)
+2,Net GMV by city since launch (ranked),"1. Bengaluru: ₹32,123,771.74; 2. Mumbai: ₹29,164,027.49; 3. Gurugram: ₹17,017,372.66; 4. Hyderabad: ₹16,815,852.52",INR,sql/03_questions.sql#Q2,PASS (Python == SQL)
+3,Night order share since launch,16.89%,%,sql/03_questions.sql#Q3,PASS (Python == SQL)
+4,Average order value (GMV) since launch (Night / Day),Night: ₹475.08 | Day: ₹575.30,INR / order,sql/03_questions.sql#Q4,PASS (Python == SQL)
+5,On-time delivery % since launch (Night / Day),Night: 80.31% | Day: 66.58%,%,sql/03_questions.sql#Q5,PASS (Python == SQL)
+6,Contribution margin per order since launch (Night / Day),Night: -₹25.62 | Day: ₹94.88,INR / order,sql/03_questions.sql#Q6,PASS (Python == SQL)
+7,City with most negative CM per night order,Hyderabad (-₹56.49),INR / night order,sql/03_questions.sql#Q7,PASS (Python == SQL)
+8,Night repeat rate (2+ night orders / 1+ night orders),"85.72% (7,687 / 8,968)",%,sql/03_questions.sql#Q8,PASS (Python == SQL)
+9,Refund rate since launch (Night / Day),Night: 2.72% | Day: 1.81%,%,sql/03_questions.sql#Q9,PASS (Python == SQL)
+10,Duplicate order rows removed,"3,702",rows,sql/03_questions.sql#Q10,PASS (Python == SQL)
+11,Raw rows stamped in UTC,"102,224",rows,sql/03_questions.sql#Q11,PASS (Python == SQL)
+12,Experiment night orders per assigned user & % lift,Free delivery: 0.7467 | Control: 0.6501 | Lift: +14.85%,"orders / user, %",sql/03_questions.sql#Q12,PASS (Python == SQL)

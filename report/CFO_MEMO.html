@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zippto Night Owl — CFO Memo</title>
+<style>
+  @page {
+    size: A4;
+    margin: 11mm 13mm 11mm 13mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: #111827;
+    font-size: 9.2pt;
+    line-height: 1.35;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    border-bottom: 2px solid #1E3A8A;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .title {
+    font-size: 13.5pt;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    font-size: 8.5pt;
+    color: #1E3A8A;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 16px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 8.6pt;
+  }
+  .decision-box {
+    background: #EFF6FF;
+    border-left: 4px solid #1D4ED8;
+    padding: 7px 10px;
+    margin-bottom: 9px;
+    font-size: 9.1pt;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .kpi {
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 5px 8px;
+    text-align: center;
+    background: #FFFFFF;
+  }
+  .kpi .lbl { font-size: 7.3pt; color: #475569; text-transform: uppercase; font-weight: 600; }
+  .kpi .val { font-size: 11pt; font-weight: 700; color: #0F172A; margin-top: 1px; }
+  .kpi .val.neg { color: #B91C1C; }
+  .kpi .val.pos { color: #047857; }
+  .kpi .sub { font-size: 7.2pt; color: #64748B; }
+  h2 {
+    font-size: 9.8pt;
+    color: #1E3A8A;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 2px;
+    margin: 8px 0 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  ul { margin: 3px 0 6px 0; padding-left: 16px; }
+  li { margin-bottom: 3.5px; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .threshold-box {
+    background: #FEFCE8;
+    border: 1px solid #FDE047;
+    border-left: 4px solid #CA8A04;
+    padding: 6px 10px;
+    margin-top: 6px;
+    font-size: 8.8pt;
+  }
+  .footer {
+    margin-top: 7px;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 4px;
+    font-size: 7.5pt;
+    color: #64748B;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="subtitle">Zippto Night Owl · Executive Decision Memorandum</div>
+      <div class="title">Night Owl Unit Economics &amp; Free Delivery Recommendation</div>
+    </div>
+    <div style="font-size:8.4pt;color:#475569;text-align:right;">26 December 2026</div>
+  </div>
+
+  <div class="meta-grid">
+    <div><strong>To:</strong> Chief Financial Officer, Zippto</div>
+    <div><strong>From:</strong> Data Analytics &amp; Experimentation</div>
+    <div><strong>Scope:</strong> 16-Week Dataset (316,981 Delivered Orders; 42,000 Test Users)</div>
+    <div><strong>Subject:</strong> Stop Blanket Free Delivery; Restructure Night Operations</div>
+  </div>
+
+  <div class="decision-box">
+    <strong>Decision:</strong> Zippto should <strong>immediately discontinue unconditional free delivery on Night Owl</strong> and pause midnight operations in Hyderabad and Gurugram, while testing a targeted minimum-order-value (MOV) pricing structure in Bengaluru and Mumbai before committing permanent capital to 00:00–04:00 IST operations. While Night Owl shows high repeat usage (85.72%) and strong SLA delivery (80.31% on-time vs. 66.58% day), the vertical runs at a <strong>-₹751,693 net loss</strong> and <strong>every city is unprofitable at night</strong> after ₹2,300/store-night fixed operating costs.
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="lbl">Night vs. Day CM / Order</div>
+      <div class="val neg">-₹25.62 <span style="color:#64748B;font-size:8.5pt;">vs</span> <span class="pos">+₹94.88</span></div>
+      <div class="sub">Night service loss: -₹751,693</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Store-Night Volume Gap</div>
+      <div class="val">32.17 <span style="color:#64748B;font-size:8.5pt;">vs</span> 50.14</div>
+      <div class="sub">Actual vs. break-even orders/night</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Free Delivery Order Lift</div>
+      <div class="val pos">+14.85% <span style="color:#64748B;font-size:8pt;">(→ -0.03% W8)</span></div>
+      <div class="sub">Conv (+0.35pp, p=0.38) &amp; AOV (p=0.70) NS</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Free Delivery Night Var CM</div>
+      <div class="val neg">-₹12.73 / user</div>
+      <div class="sub">₹25.71 vs ₹38.44 (-33.1%, p=0.0002)</div>
+    </div>
+  </div>
+
+  <h2>Three Strongest Pieces of Evidence</h2>
+  <ul>
+    <li><strong>1. Structural Unit-Economics &amp; Break-Even Deficit:</strong> Across 912 post-launch store-nights (16 night stores × 57 days, including 16 zero-order nights on 23 Nov costing ₹36,800), Night Owl generated ₹1,345,907 variable margin (+₹45.87/order) against ₹2,097,600 fixed store cost, yielding <strong>-₹751,693 net loss (-₹25.62/order)</strong> vs. <strong>+₹94.88/order</strong> by day. Actual volume (<strong>32.17</strong> orders/store-night) trails the <strong>50.14</strong> break-even threshold; all four cities lose money at night—Bengaluru (-₹5.61/order, 44.17/night), Mumbai (-₹13.36, 39.36), Gurugram (-₹55.24, 22.98), and Hyderabad (-₹56.49, 22.20).</li>
+    <li><strong>2. Free Delivery Eroded Variable Margin Without Acquiring Users or Lifting AOV:</strong> Across all 42,000 assigned users (21,098 treatment, 20,902 control), free delivery lifted night order frequency by <strong>+14.85%</strong> (0.7467 vs. 0.6501, p=0.0002) with no daytime cannibalisation (p=0.2651). However, night conversion (+0.35 pp, p=0.3773) and user-clustered night AOV (₹475.54 vs. ₹474.54, p=0.7003) showed <strong>no statistically significant improvement</strong>. Waiving delivery fees dropped variable CM/order from ₹59.13 to ₹34.43, cutting <strong>night variable CM/user by -₹12.73</strong> (-33.13%, p=0.0002).</li>
+    <li><strong>3. Promotional Lift Faded to Zero by Week 8:</strong> Weekly order lift decayed monotonically from <strong>+36.57%</strong> (Week 1) and <strong>+27.19%</strong> (Week 2) to <strong>+7.47%</strong> (Week 7) and <strong>-0.03%</strong> in Week 8 (slope -4.26 pp/week, p=0.0022), signaling transient novelty rather than durable demand.</li>
+  </ul>
+
+  <div class="two-col">
+    <div>
+      <h2>Financial Implications</h2>
+      <ul>
+        <li>Ending blanket fee waivers restores ~₹24.70/order in variable margin (reducing break-even from 66.8 to ~38.9 orders/night at control fee economics).</li>
+        <li>Pausing Hyderabad (-₹285,900) and Gurugram (-₹289,422) night hours eliminates <strong>76.5% (₹575,322)</strong> of Night Owl losses while preserving Bengaluru and Mumbai stores nearest break-even.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Main Business Risks</h2>
+      <ul>
+        <li><strong>Repeater Churn:</strong> Removing free delivery may reduce frequency among the 85.72% repeat night cohort.</li>
+        <li><strong>Fixed-Cost Drag:</strong> Keeping low-volume stores open overnight erodes +₹13.70M daytime contribution.</li>
+        <li><strong>Measurement Caveat:</strong> Minor baseline activity skew (+1.05 pp, SMD=+0.031) exists, though adjusted OLS sensitivity confirms results hold.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Recommended Next Experiment &amp; Decision-Changing Threshold</h2>
+  <p style="margin:3px 0;"><strong>Next Experiment (Proposed Hypotheses Only):</strong> Run a 4–6 week controlled test in <strong>Bengaluru and Mumbai only</strong> testing <em>proposed hypothesis</em> minimum-order-value (MOV) gated free delivery (e.g., free delivery only on baskets ≥ ₹650–₹700 vs. paid delivery control) paired with curated high-margin night bundles to raise AOV above ₹475. <em>These MOV thresholds are hypotheses to test, not established results.</em></p>
+  <div class="threshold-box">
+    <strong>Reversal Threshold:</strong> Expand Night Owl or reinstate broader fee waivers <strong>only if</strong> a controlled experiment demonstrates across <strong>4+ consecutive steady-state weeks</strong> (post-Week 2): (1) variable CM ≥ <strong>₹55/night order</strong>, (2) store-night volume ≥ <strong>50 orders/store-night</strong> (or positive store-level net CM after ₹2,300/night), and (3) non-negative variable CM per assigned user (p &lt; 0.05).
+  </div>
+
+  <div class="footer">
+    <span>Source: Zippto Night Owl Phase 1–3 Validated Pipeline (Python &amp; SQL Reconciled)</span>
+    <span>Page 1 of 1</span>
+  </div>
+</body>
+</html>

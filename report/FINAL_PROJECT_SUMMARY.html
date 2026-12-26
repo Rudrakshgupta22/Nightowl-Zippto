@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zippto Night Owl — Final Project Summary</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #111827; font-size: 9.8pt; line-height: 1.45; }
+  h1 { color: #0F172A; border-bottom: 2px solid #1E3A8A; padding-bottom: 6px; font-size: 16pt; margin-bottom: 4px; }
+  .sub { color: #1E3A8A; font-weight: 600; font-size: 9.5pt; margin-bottom: 14px; }
+  h2 { color: #1E3A8A; font-size: 11.5pt; margin-top: 14px; border-bottom: 1px solid #E2E8F0; padding-bottom: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 8.8pt; }
+  th, td { border: 1px solid #CBD5E1; padding: 5px 8px; text-align: left; }
+  th { background: #F1F5F9; font-weight: 600; }
+  .box { background: #EFF6FF; border-left: 4px solid #1D4ED8; padding: 8px 12px; margin: 10px 0; }
+  ul { margin: 4px 0 10px 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <h1>Zippto Night Owl — Final Project Report</h1>
+  <div class="sub">India AI Open Round 2 · Data Analyst (Build) · 26 December 2026</div>
+
+  <div class="box">
+    <strong>Executive Summary:</strong> Across 16 weeks (340,249 raw order rows → 316,981 cleaned delivered orders), Zippto Night Owl exhibits strong customer repeat usage (<strong>85.72%</strong>) and SLA execution (<strong>80.31%</strong> on-time vs. <strong>66.58%</strong> day), but operates at <strong>-₹25.62 net contribution per night order</strong> (<strong>-₹751,693</strong> total loss) vs. <strong>+₹94.88/order</strong> by day. Blanket free delivery lifted order frequency (<strong>+14.85%</strong>) without converting new users (<em>p</em>=0.377) or lifting AOV (<em>p</em>=0.700), cut night variable margin by <strong>-33.13%</strong> (<strong>-₹12.73/user</strong>), and decayed to <strong>-0.03%</strong> lift by Week 8. Zippto should discontinue unconditional free delivery, pause night ops in Hyderabad and Gurugram (76.5% of night losses), and test MOV-gated pricing hypotheses in Bengaluru and Mumbai.
+  </div>
+
+  <h2>1. Phase 1 — Data Intelligence &amp; Cleaning</h2>
+  <ul>
+    <li><strong>Timezone Normalization:</strong> Converted 102,224 <code>legacy_pos</code> UTC timestamps to IST (+05:30) and parsed 238,025 <code>app</code> naive IST timestamps.</li>
+    <li><strong>City &amp; Deduplication:</strong> Mapped 13 raw city variants across 102,359 rows to 4 canonical cities; removed 3,702 duplicate <code>order_id</code>s (340,249 → 336,547); excluded 900 distinct QA test orders (→ 335,647).</li>
+    <li><strong>Status Separation:</strong> Retained 316,981 <code>DELIVERED</code> orders; preserved 10,005 <code>-R</code> <code>REFUNDED</code> rows (100% linked to parent delivered orders) and 8,661 <code>CANCELLED</code> rows separately.</li>
+  </ul>
+
+  <h2>2. Phase 2 — Unit Economics &amp; 12 Business Questions</h2>
+  <table>
+    <tr><th>City</th><th>Night Orders</th><th>Net GMV Since Launch (All Hours)</th><th>Night Var CM / Order</th><th>Store-Nights (Zero-Order)</th><th>Night Net CM</th><th>Night CM / Order</th></tr>
+    <tr><td>Bengaluru</td><td>10,070</td><td>₹32,123,771.74</td><td>₹46.47</td><td>228 (4)</td><td>-₹56,452.86</td><td>-₹5.61</td></tr>
+    <tr><td>Mumbai</td><td>8,973</td><td>₹29,164,027.49</td><td>₹45.08</td><td>228 (4)</td><td>-₹119,917.87</td><td>-₹13.36</td></tr>
+    <tr><td>Gurugram</td><td>5,239</td><td>₹17,017,372.66</td><td>₹44.85</td><td>228 (4)</td><td>-₹289,421.90</td><td>-₹55.24</td></tr>
+    <tr><td>Hyderabad</td><td>5,061</td><td>₹16,815,852.52</td><td>₹47.12</td><td>228 (4)</td><td>-₹285,900.42</td><td>-₹56.49</td></tr>
+    <tr><td><strong>Total Night</strong></td><td><strong>29,343</strong></td><td><strong>₹95,121,024.41</strong></td><td><strong>₹45.87</strong></td><td><strong>912 (16)</strong></td><td><strong>-₹751,693.05</strong></td><td><strong>-₹25.62</strong></td></tr>
+  </table>
+  <p>Store-night fixed costs total <strong>₹2,097,600</strong> (912 × ₹2,300), explicitly retaining 16 zero-order store-nights on 23 Nov (₹36,800). Actual store demand (32.17 orders/night) trails the 50.14 break-even threshold across all 16 stores. All 12 business questions passed 100% Python-vs-SQLite parity.</p>
+
+  <h2>3. Phase 3 — Free Delivery Experiment Readout (42,000 Assigned Users)</h2>
+  <table>
+    <tr><th>Metric</th><th>Free Delivery (21,098)</th><th>Control (20,902)</th><th>Diff (95% CI)</th><th>Rel Lift</th><th>p-value</th></tr>
+    <tr><td>Night Conversion (%)</td><td>21.53%</td><td>21.18%</td><td>+0.35 pp (-0.43 to +1.14)</td><td>+1.67%</td><td>0.3773 (NS)</td></tr>
+    <tr><td>Night Orders / User</td><td>0.7467</td><td>0.6501</td><td>+0.0966 (+0.0672 to +0.1258)</td><td>+14.85%</td><td>0.0002 (Sig)</td></tr>
+    <tr><td>Night AOV (Cluster)</td><td>₹475.54</td><td>₹474.54</td><td>+₹0.99 (-₹4.27 to +₹6.23)</td><td>+0.21%</td><td>0.7003 (NS)</td></tr>
+    <tr><td>Night Var CM / User</td><td>₹25.71</td><td>₹38.44</td><td>-₹12.73 (-₹14.41 to -₹11.10)</td><td>-33.13%</td><td>0.0002 (Sig)</td></tr>
+    <tr><td>Day Orders / User</td><td>3.4539</td><td>3.4213</td><td>+0.0326 (-0.0263 to +0.0895)</td><td>+0.95%</td><td>0.2651 (NS)</td></tr>
+  </table>
+  <p>Weekly lift decayed monotonically from <strong>+36.57%</strong> (Week 1) to <strong>-0.03%</strong> (Week 8; slope -4.26 pp/week, <em>p</em>=0.0022). No daytime cannibalisation was detected.</p>
+
+  <h2>4. Phase 4 &amp; 5 — Dashboard, QA &amp; Reproducibility</h2>
+  <p>Built a 7-page dark-theme Streamlit + Plotly + DuckDB dashboard (<code>app.py</code>), 1-page CFO Memo (<code>report/CFO_MEMO.pdf</code>), and honest AI Usage Log (<code>report/AI_USAGE_LOG.md</code>). Full test suite (<code>python -m unittest discover -s tests -v</code>) passes <strong>26/26 tests</strong>.</p>
+</body>
+</html>

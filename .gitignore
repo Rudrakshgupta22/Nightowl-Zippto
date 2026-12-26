@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+1797833337810-zippto_night_owl_v1.1.zip

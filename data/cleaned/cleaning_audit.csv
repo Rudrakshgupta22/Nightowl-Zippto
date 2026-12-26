@@ -1,0 +1,8 @@
+step,rows_before,rows_after,rows_affected,details
+normalize_timestamps,340249,340249,102224,"Converted 102,224 legacy_pos UTC rows to IST; kept 238,025 app IST rows."
+standardize_cities,340249,340249,102359,"Standardized 102,359 rows with non-canonical city spellings or whitespace."
+deduplicate_orders,340249,336547,3702,"Removed 3,702 duplicate order_id rows; by status: {'DELIVERED': 3477, 'REFUNDED': 123, 'CANCELLED': 102}."
+exclude_test_orders,336547,335647,900,"Excluded 900 distinct test orders; by status: {'DELIVERED': 870, 'CANCELLED': 30}."
+retain_delivered_orders,335647,316981,316981,"Retained 316,981 DELIVERED orders for analytical tables."
+extract_refund_transactions,335647,10005,10005,"Extracted 10,005 REFUNDED rows; 100% linked to delivered parent orders."
+extract_cancelled_orders,335647,8661,8661,"Separated 8,661 CANCELLED rows from delivered analysis."
