@@ -8,7 +8,7 @@
 |---:|---|---|---|
 | 1 | **Public GitHub repository** | [https://github.com/Rudrakshgupta22/Nightowl-Zippto](https://github.com/Rudrakshgupta22/Nightowl-Zippto) (`main` branch, complete application, `.gitignore`, zero secrets or Windows paths) | Complete |
 | 2 | **Public live dashboard** | [https://nightowl-zipto.streamlit.app/](https://nightowl-zipto.streamlit.app/) ([app.py](../app.py), verified 26 Dec 2026; 26/26 automated tests passing) | Complete |
-| 3 | **Public report PDF** | [FINAL_PROJECT_SUMMARY.pdf](FINAL_PROJECT_SUMMARY.pdf) (2-page report) & [FINAL_PROJECT_SUMMARY.md](FINAL_PROJECT_SUMMARY.md) | Complete |
+| 3 | **Public report PDF** | [FINAL_PROJECT_SUMMARY.pdf](FINAL_PROJECT_SUMMARY.pdf) (11-page editorial report) & [FINAL_PROJECT_SUMMARY.md](FINAL_PROJECT_SUMMARY.md) | Complete |
 | 4 | **All 12 answer queries** | [03_questions.sql](../sql/03_questions.sql), [questions.py](../src/questions.py), [ANSWERS.md](ANSWERS.md), [ANSWER_VALIDATION.md](ANSWER_VALIDATION.md) (`12/12` Python == SQL) | Complete |
 | 5 | **Data quality documentation** | [DATA_QUALITY_REPORT.md](DATA_QUALITY_REPORT.md), [DATA_DICTIONARY.md](DATA_DICTIONARY.md), [DECISIONS.md](../DECISIONS.md) | Complete |
 | 6 | **Experiment documentation** | [experiment.py](../analysis/experiment.py), [EXPERIMENT_ANALYSIS.md](EXPERIMENT_ANALYSIS.md), [EXPERIMENT_METHODOLOGY.md](EXPERIMENT_METHODOLOGY.md), [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md) | Complete |
