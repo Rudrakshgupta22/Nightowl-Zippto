@@ -1,6 +1,6 @@
 # Zippto Night Owl — Business Questions Answer Table (Phase 2)
 
-All 12 questions are answered on the cleaned dataset (`data/cleaned/`) and cross-validated between Python ([src/questions.py](file:///d:/nightowl/src/questions.py)) and SQLite ([sql/03_questions.sql](file:///d:/nightowl/sql/03_questions.sql)).
+All 12 questions are answered on the cleaned dataset (`data/cleaned/`) and cross-validated between Python ([src/questions.py](../src/questions.py)) and SQLite ([sql/03_questions.sql](../sql/03_questions.sql)).
 
 ## 1. Complete Answer Table
 

@@ -37,8 +37,8 @@ Phase 4: Interactive BI Dashboard (app.py)
 
 ## 2. SQL Engine Distinction: SQLite vs. DuckDB
 
-- **Phase 1 & Phase 2 Batch Validation (`sqlite3`)**: During Phases 1–2, `duckdb` was not installed in the base Python environment. All batch SQL transformations ([sql/01_clean.sql](file:///d:/nightowl/sql/01_clean.sql), [sql/02_margin.sql](file:///d:/nightowl/sql/02_margin.sql), [sql/03_questions.sql](file:///d:/nightowl/sql/03_questions.sql)) were authored and verified against Python's built-in `sqlite3` engine in [src/questions.py](file:///d:/nightowl/src/questions.py) and `tests/test_cleaning.py` / `tests/test_finance.py`.
-- **Phase 4 Interactive Drill-Down (`duckdb`)**: For the Streamlit dashboard ([app.py](file:///d:/nightowl/app.py)), `duckdb` was added to [requirements.txt](file:///d:/nightowl/requirements.txt) and used inside `render_city_intelligence()` to execute fast parameterized `City → Store → Orders` aggregation and row-level drill-down queries over filtered DataFrames in memory.
+- **Phase 1 & Phase 2 Batch Validation (`sqlite3`)**: During Phases 1–2, `duckdb` was not installed in the base Python environment. All batch SQL transformations ([sql/01_clean.sql](sql/01_clean.sql), [sql/02_margin.sql](sql/02_margin.sql), [sql/03_questions.sql](sql/03_questions.sql)) were authored and verified against Python's built-in `sqlite3` engine in [src/questions.py](src/questions.py) and `tests/test_cleaning.py` / `tests/test_finance.py`.
+- **Phase 4 Interactive Drill-Down (`duckdb`)**: For the Streamlit dashboard ([app.py](app.py)), `duckdb` was added to [requirements.txt](requirements.txt) and used inside `render_city_intelligence()` to execute fast parameterized `City → Store → Orders` aggregation and row-level drill-down queries over filtered DataFrames in memory.
 
 ---
 

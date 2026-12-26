@@ -31,7 +31,7 @@ python -m unittest discover -s tests -v
    streamlit run app.py
    ```
 2. Verify HTTP health endpoint (`http://localhost:8501/_stcore/health`) returns `ok` (`200`).
-3. Spot-check KPI parity against [report/ANSWERS.md](file:///d:/nightowl/report/ANSWERS.md):
+3. Spot-check KPI parity against [report/ANSWERS.md](ANSWERS.md):
    - Default filters → `Executive Overview` shows `316,981` Delivered Orders, `16.89%` Night Share, `-₹25.62` Night CM/Order, `₹94.88` Day CM/Order, `85.72%` Night Repeat Rate.
    - `Unit Economics` (`Night Only`) shows `₹36,800` Zero-Order Store-Night Cost across `16` nights and `-₹751,693` Net Contribution.
    - `City Intelligence` → Select `Hyderabad` → inspect `SHYD02` (`1,240` night orders) → confirm real order rows display with `order_id`, `gmv`, `rider_cost`, `variable_cm`.

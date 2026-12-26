@@ -8,8 +8,8 @@ Zippto launched **Night Owl** (00:00–04:00 IST rapid delivery across 16 night-
 
 This project answers 12 core business questions, audits and cleans 340,249 raw order records, builds a reconciled unit-economics engine incorporating fixed store-night operating costs (`₹2,300/store-night`, including zero-order nights), delivers a rigorous statistical experiment readout, provides a 1-page CFO decision memo, and ships an interactive 7-page Streamlit Business Intelligence dashboard.
 
-**Live Dashboard:** [https://nightowl-zipto.streamlit.app/](https://nightowl-zipto.streamlit.app/)  
-**GitHub Repository:** [https://github.com/Rudrakshgupta22/Nightowl-Zippto](https://github.com/Rudrakshgupta22/Nightowl-Zippto)
+**Live Dashboard:** [https://nightowl-zipto.streamlit.app/](https://nightowl-zipto.streamlit.app/) (Verified live: 26 December 2026)  
+**GitHub Repository:** [https://github.com/Rudrakshgupta22/Nightowl-Zippto](https://github.com/Rudrakshgupta22/Nightowl-Zippto) (`main` branch)
 
 ---
 
@@ -23,10 +23,10 @@ This project answers 12 core business questions, audits and cleans 340,249 raw o
 | **Store-Night Break-Even Gap** | **32.17 vs. 50.14** | Actual orders/store-night vs. break-even required; all 4 cities lose money at night |
 | **Most Negative City (Night CM/Order)** | **Hyderabad (-₹56.49)** | Gurugram: -₹55.24; Mumbai: -₹13.36; Bengaluru: -₹5.61 |
 | **Night Repeat Rate & On-Time %** | **85.72% & 80.31%** | Strong customer stickiness & SLA (vs. 66.58% day on-time) |
-| **Free Delivery Frequency Lift** | **+14.85% (`p = 0.0002`)** | 0.7467 vs. 0.6501 night orders/user, but **decayed to -0.03% by Week 8** |
-| **Free Delivery Conv / AOV / Margin** | **+0.35 pp / +₹0.99 / -₹12.73** | Conversion (`p=0.377`) & AOV (`p=0.700`) NS; Night variable CM/user fell **-33.13%** |
+| **Free Delivery Frequency Lift** | **+14.85% (`p = 0.0002`)** | 0.7467 vs. 0.6501 night orders/user; **generally declining lift (rebounds W4, W6) to -0.03% in W8 (95% CI: -7.4% to +7.8%)** |
+| **Free Delivery Conv / AOV / Margin** | **+0.35 pp / +₹0.99 / -₹12.73** | No sig. night conversion (`p=0.3773`) or cond. AOV (`p=0.7003`) gain; Night var CM/user fell **-33.13%** |
 
-**CFO Recommendation:** Discontinue unconditional free delivery immediately, pause night hours in Hyderabad and Gurugram (eliminating 76.5% of night losses), and run a controlled MOV-gated pricing experiment in Bengaluru and Mumbai.
+**CFO Recommendation:** Discontinue unconditional free delivery immediately, suspend night hours in Hyderabad and Gurugram (assuming ₹2,300/store-night costs are avoidable when overnight shifts close), and run a controlled MOV-gated pricing experiment in Bengaluru and Mumbai.
 
 ---
 
@@ -49,7 +49,7 @@ This project answers 12 core business questions, audits and cleans 340,249 raw o
 - **Statistical Inference**: `scipy.stats`, `numpy` (5,000-rep user-level & cluster-ratio bootstraps), `matplotlib`
 - **Interactive Dashboard**: `streamlit`, `plotly`, `duckdb` (in-memory `City → Store → Orders` drill-down)
 
-See [ARCHITECTURE.md](file:///d:/nightowl/ARCHITECTURE.md) for the end-to-end data flow and the SQLite (Phase 1–2 validation) vs. DuckDB (Phase 4 dashboard drill-down) distinction.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the end-to-end data flow and the SQLite (Phase 1–2 validation) vs. DuckDB (Phase 4 dashboard drill-down) distinction.
 
 ---
 
@@ -77,12 +77,12 @@ streamlit run app.py
 
 ## 6. Reports & Deliverables
 
-- **CFO Memo (1-page PDF & editable source)**: [report/CFO_MEMO.pdf](file:///d:/nightowl/report/CFO_MEMO.pdf) | [report/CFO_MEMO.md](file:///d:/nightowl/report/CFO_MEMO.md)
-- **Final Project Summary**: [report/FINAL_PROJECT_SUMMARY.md](file:///d:/nightowl/report/FINAL_PROJECT_SUMMARY.md) | [report/FINAL_PROJECT_SUMMARY.pdf](file:///d:/nightowl/report/FINAL_PROJECT_SUMMARY.pdf)
-- **12 Business Questions & Validation**: [report/ANSWERS.md](file:///d:/nightowl/report/ANSWERS.md) | [report/ANSWER_VALIDATION.md](file:///d:/nightowl/report/ANSWER_VALIDATION.md)
-- **Unit Economics & Financial Methodology**: [report/UNIT_ECONOMICS.md](file:///d:/nightowl/report/UNIT_ECONOMICS.md) | [report/FINANCIAL_METHODOLOGY.md](file:///d:/nightowl/report/FINANCIAL_METHODOLOGY.md)
-- **Experiment Readout & Methodology**: [report/EXPERIMENT_ANALYSIS.md](file:///d:/nightowl/report/EXPERIMENT_ANALYSIS.md) | [report/EXPERIMENT_METHODOLOGY.md](file:///d:/nightowl/report/EXPERIMENT_METHODOLOGY.md) | [report/EXPERIMENT_RESULTS.md](file:///d:/nightowl/report/EXPERIMENT_RESULTS.md)
-- **Data Quality & Dictionary**: [report/DATA_QUALITY_REPORT.md](file:///d:/nightowl/report/DATA_QUALITY_REPORT.md) | [report/DATA_DICTIONARY.md](file:///d:/nightowl/report/DATA_DICTIONARY.md)
-- **AI Judgment Log**: [report/AI_USAGE_LOG.md](file:///d:/nightowl/report/AI_USAGE_LOG.md)
-- **Dashboard Docs & Testing**: [report/DASHBOARD_DOCUMENTATION.md](file:///d:/nightowl/report/DASHBOARD_DOCUMENTATION.md) | [report/DASHBOARD_TESTING.md](file:///d:/nightowl/report/DASHBOARD_TESTING.md)
-- **Walkthrough & Decisions**: [WALKTHROUGH_GUIDE.md](file:///d:/nightowl/WALKTHROUGH_GUIDE.md) | [DECISIONS.md](file:///d:/nightowl/DECISIONS.md) | [report/SUBMISSION_CHECKLIST.md](file:///d:/nightowl/report/SUBMISSION_CHECKLIST.md)
+- **CFO Memo (1-page PDF & editable source)**: [report/CFO_MEMO.pdf](report/CFO_MEMO.pdf) | [report/CFO_MEMO.md](report/CFO_MEMO.md)
+- **Final Project Summary**: [report/FINAL_PROJECT_SUMMARY.md](report/FINAL_PROJECT_SUMMARY.md) | [report/FINAL_PROJECT_SUMMARY.pdf](report/FINAL_PROJECT_SUMMARY.pdf)
+- **12 Business Questions & Validation**: [report/ANSWERS.md](report/ANSWERS.md) | [report/ANSWER_VALIDATION.md](report/ANSWER_VALIDATION.md)
+- **Unit Economics & Financial Methodology**: [report/UNIT_ECONOMICS.md](report/UNIT_ECONOMICS.md) | [report/FINANCIAL_METHODOLOGY.md](report/FINANCIAL_METHODOLOGY.md)
+- **Experiment Readout & Methodology**: [report/EXPERIMENT_ANALYSIS.md](report/EXPERIMENT_ANALYSIS.md) | [report/EXPERIMENT_METHODOLOGY.md](report/EXPERIMENT_METHODOLOGY.md) | [report/EXPERIMENT_RESULTS.md](report/EXPERIMENT_RESULTS.md)
+- **Data Quality & Dictionary**: [report/DATA_QUALITY_REPORT.md](report/DATA_QUALITY_REPORT.md) | [report/DATA_DICTIONARY.md](report/DATA_DICTIONARY.md)
+- **AI Judgment Log**: [report/AI_USAGE_LOG.md](report/AI_USAGE_LOG.md)
+- **Dashboard Docs & Testing**: [report/DASHBOARD_DOCUMENTATION.md](report/DASHBOARD_DOCUMENTATION.md) | [report/DASHBOARD_TESTING.md](report/DASHBOARD_TESTING.md)
+- **Walkthrough & Decisions**: [WALKTHROUGH_GUIDE.md](WALKTHROUGH_GUIDE.md) | [DECISIONS.md](DECISIONS.md) | [report/SUBMISSION_CHECKLIST.md](report/SUBMISSION_CHECKLIST.md)

@@ -1,9 +1,9 @@
 # Zippto Night Owl — Dashboard Documentation (Phase 4)
 
 ## 1. Architecture & Entry Point
-- **Entry point**: [app.py](file:///d:/nightowl/app.py) at repository root.
-- **Configuration**: [.streamlit/config.toml](file:///d:/nightowl/.streamlit/config.toml) (deep navy dark theme `#0B1120`, `#111A2E` card surfaces, `#4F8BF9` restrained blue accent).
-- **Dependencies**: [requirements.txt](file:///d:/nightowl/requirements.txt) (`streamlit`, `plotly`, `pandas`, `numpy`, `scipy`, `duckdb`).
+- **Entry point**: [app.py](../app.py) at repository root.
+- **Configuration**: [.streamlit/config.toml](../.streamlit/config.toml) (deep navy dark theme `#0B1120`, `#111A2E` card surfaces, `#4F8BF9` restrained blue accent).
+- **Dependencies**: [requirements.txt](../requirements.txt) (`streamlit`, `plotly`, `pandas`, `numpy`, `scipy`, `duckdb`).
 - **Portability & Caching**: All file paths use `pathlib.Path(__file__).resolve().parent`. Datasets and financial enrichments are cached via `@st.cache_data` (`load_dashboard_data()`), reusing `src.finance.build_order_financials` and `src.finance.build_store_night_calendar` so KPI definitions match Phase 2 identically. Missing files trigger a clear diagnostic message via `_check_required_files()` before rendering.
 
 ---

@@ -2,7 +2,7 @@
 
 ## 1. Monetary Assumptions & Refund Treatment
 
-From [cost_sheet.json](file:///d:/nightowl/cost_sheet.json) and [cost_rider_by_hour.csv](file:///d:/nightowl/cost_rider_by_hour.csv):
+From [cost_sheet.json](../cost_sheet.json) and [cost_rider_by_hour.csv](../cost_rider_by_hour.csv):
 - **Gross margin on goods**: `22%` (`0.22`)
 - **Packaging cost**: `₹7.00` per delivered order
 - **Night store operating cost**: `₹2,300.00` per night-enabled store per night
@@ -38,7 +38,7 @@ Rider cost and packaging cost are incurred once on physical delivery (`DELIVERED
 
 ---
 
-## 3. Function-by-Function Documentation ([src/finance.py](file:///d:/nightowl/src/finance.py))
+## 3. Function-by-Function Documentation ([src/finance.py](../src/finance.py))
 
 ### `load_phase2_inputs(cleaned_dir, raw_dir)`
 1. **What it does**: Loads cleaned CSVs (`orders_delivered.csv`, `refund_transactions.csv`, `cleaning_audit.csv`) and raw dimension/cost files (`customers.csv`, `stores.csv`, `riders.csv`, `experiment_assignment.csv`, `cost_rider_by_hour.csv`, `cost_sheet.json`).

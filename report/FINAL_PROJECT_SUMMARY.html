@@ -2,59 +2,250 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Zippto Night Owl — Final Project Summary</title>
+<title>Zippto Night Owl — Final Project Report</title>
 <style>
-  @page { size: A4; margin: 14mm 15mm; }
-  body { font-family: "Segoe UI", Arial, sans-serif; color: #111827; font-size: 9.8pt; line-height: 1.45; }
-  h1 { color: #0F172A; border-bottom: 2px solid #1E3A8A; padding-bottom: 6px; font-size: 16pt; margin-bottom: 4px; }
-  .sub { color: #1E3A8A; font-weight: 600; font-size: 9.5pt; margin-bottom: 14px; }
-  h2 { color: #1E3A8A; font-size: 11.5pt; margin-top: 14px; border-bottom: 1px solid #E2E8F0; padding-bottom: 3px; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 8.8pt; }
-  th, td { border: 1px solid #CBD5E1; padding: 5px 8px; text-align: left; }
-  th { background: #F1F5F9; font-weight: 600; }
-  .box { background: #EFF6FF; border-left: 4px solid #1D4ED8; padding: 8px 12px; margin: 10px 0; }
-  ul { margin: 4px 0 10px 0; padding-left: 18px; }
-  li { margin-bottom: 4px; }
+  @page {
+    size: A4;
+    margin: 12mm 14mm 12mm 14mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: #111827;
+    font-size: 9.2pt;
+    line-height: 1.38;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    border-bottom: 2px solid #1E3A8A;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  h1 {
+    font-size: 15pt;
+    color: #0F172A;
+    margin: 0;
+  }
+  .sub {
+    color: #1E3A8A;
+    font-weight: 600;
+    font-size: 8.6pt;
+    margin-top: 2px;
+  }
+  h2 {
+    color: #1E3A8A;
+    font-size: 10.6pt;
+    margin: 10px 0 5px 0;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .box {
+    background: #EFF6FF;
+    border-left: 4px solid #1D4ED8;
+    padding: 7px 11px;
+    margin: 6px 0 10px 0;
+    font-size: 9pt;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 8px 0 10px 0;
+  }
+  .kpi {
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 5px 8px;
+    text-align: center;
+    background: #F8FAFC;
+  }
+  .kpi .lbl { font-size: 7.1pt; color: #475569; text-transform: uppercase; font-weight: 600; }
+  .kpi .val { font-size: 10.8pt; font-weight: 700; color: #0F172A; margin-top: 2px; }
+  .kpi .sub-txt { font-size: 7pt; color: #64748B; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 9px 0;
+    font-size: 8.3pt;
+    page-break-inside: avoid;
+  }
+  tr { page-break-inside: avoid; }
+  th, td {
+    border: 1px solid #CBD5E1;
+    padding: 4px 6px;
+    text-align: left;
+  }
+  th { background: #F1F5F9; font-weight: 600; color: #0F172A; }
+  .num { text-align: right; }
+  ul { margin: 4px 0 8px 0; padding-left: 16px; }
+  li { margin-bottom: 3px; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .card {
+    border: 1px solid #E2E8F0;
+    border-radius: 5px;
+    padding: 7px 10px;
+    background: #F8FAFC;
+  }
+  .card h3 {
+    margin: 0 0 4px 0;
+    font-size: 9.2pt;
+    color: #1E3A8A;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .footer {
+    margin-top: 8px;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 4px;
+    font-size: 7.6pt;
+    color: #64748B;
+    display: flex;
+    justify-content: space-between;
+  }
 </style>
 </head>
 <body>
-  <h1>Zippto Night Owl — Final Project Report</h1>
-  <div class="sub">India AI Open Round 2 · Data Analyst (Build) · 26 December 2026</div>
-
-  <div class="box">
-    <strong>Executive Summary:</strong> Across 16 weeks (340,249 raw order rows → 316,981 cleaned delivered orders), Zippto Night Owl exhibits strong customer repeat usage (<strong>85.72%</strong>) and SLA execution (<strong>80.31%</strong> on-time vs. <strong>66.58%</strong> day), but operates at <strong>-₹25.62 net contribution per night order</strong> (<strong>-₹751,693</strong> total loss) vs. <strong>+₹94.88/order</strong> by day. Blanket free delivery lifted order frequency (<strong>+14.85%</strong>) without converting new users (<em>p</em>=0.377) or lifting AOV (<em>p</em>=0.700), cut night variable margin by <strong>-33.13%</strong> (<strong>-₹12.73/user</strong>), and decayed to <strong>-0.03%</strong> lift by Week 8. Zippto should discontinue unconditional free delivery, pause night ops in Hyderabad and Gurugram (76.5% of night losses), and test MOV-gated pricing hypotheses in Bengaluru and Mumbai.
+  <!-- PAGE 1 -->
+  <div class="header">
+    <div>
+      <h1>Zippto Night Owl — Final Project Report</h1>
+      <div class="sub">India AI Open Round 2 · Data Analyst (Build) · 26 December 2026</div>
+    </div>
+    <div style="font-size:7.8pt;color:#475569;text-align:right;">
+      GitHub: github.com/Rudrakshgupta22/Nightowl-Zippto<br/>
+      Dashboard: nightowl-zipto.streamlit.app
+    </div>
   </div>
 
-  <h2>1. Phase 1 — Data Intelligence &amp; Cleaning</h2>
-  <ul>
-    <li><strong>Timezone Normalization:</strong> Converted 102,224 <code>legacy_pos</code> UTC timestamps to IST (+05:30) and parsed 238,025 <code>app</code> naive IST timestamps.</li>
-    <li><strong>City &amp; Deduplication:</strong> Mapped 13 raw city variants across 102,359 rows to 4 canonical cities; removed 3,702 duplicate <code>order_id</code>s (340,249 → 336,547); excluded 900 distinct QA test orders (→ 335,647).</li>
-    <li><strong>Status Separation:</strong> Retained 316,981 <code>DELIVERED</code> orders; preserved 10,005 <code>-R</code> <code>REFUNDED</code> rows (100% linked to parent delivered orders) and 8,661 <code>CANCELLED</code> rows separately.</li>
-  </ul>
+  <div class="box">
+    <strong>Executive Summary:</strong> Across 16 weeks (340,249 raw rows → 316,981 cleaned delivered orders), Zippto Night Owl exhibits strong repeat usage (<strong>85.72%</strong>) and on-time SLA delivery (<strong>80.31%</strong> vs. <strong>66.58%</strong> day), but operates at <strong>-₹25.62 net contribution per night order</strong> (<strong>-₹751,693</strong> total loss) vs. <strong>+₹94.88/order</strong> by day. Across <strong>42,000 experiment-assigned customers</strong> over eight complete weeks (28 Sep–22 Nov 2026) plus a partial 23 Nov observation, blanket free delivery lifted night order frequency (<strong>+14.85%</strong>) with <strong>no statistically significant improvement in night conversion detected</strong> (<em>p</em>=0.3773) or conditional night AOV (<em>p</em>=0.7003), cut night variable margin by <strong>-33.13%</strong> (<strong>-₹12.73/user</strong>), and showed a <strong>generally declining weekly lift (with rebounds in Weeks 4 and 6)</strong> to a Week 8 point estimate of <strong>-0.03%</strong> (95% CI: -7.4% to +7.8%). Zippto should discontinue unconditional free delivery, suspend night ops in Hyderabad and Gurugram (assuming ₹2,300/store-night costs are avoidable), and test MOV-gated pricing hypotheses in Bengaluru and Mumbai.
+  </div>
 
-  <h2>2. Phase 2 — Unit Economics &amp; 12 Business Questions</h2>
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="lbl">Cleaned Delivered Orders</div>
+      <div class="val">316,981</div>
+      <div class="sub-txt">From 340,249 raw rows</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Night Share (Since Launch)</div>
+      <div class="val">16.89%</div>
+      <div class="sub-txt">29,343 night / 173,726 total</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Night vs. Day CM / Order</div>
+      <div class="val">-₹25.62 vs +₹94.88</div>
+      <div class="sub-txt">Incl. ₹2.10M fixed store cost</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Break-Even Gap</div>
+      <div class="val">32.17 vs 50.14</div>
+      <div class="sub-txt">Actual vs required orders/night</div>
+    </div>
+  </div>
+
+  <h2>1. Phase 1 — Data Intelligence &amp; Cleaning Audit</h2>
   <table>
-    <tr><th>City</th><th>Night Orders</th><th>Net GMV Since Launch (All Hours)</th><th>Night Var CM / Order</th><th>Store-Nights (Zero-Order)</th><th>Night Net CM</th><th>Night CM / Order</th></tr>
-    <tr><td>Bengaluru</td><td>10,070</td><td>₹32,123,771.74</td><td>₹46.47</td><td>228 (4)</td><td>-₹56,452.86</td><td>-₹5.61</td></tr>
-    <tr><td>Mumbai</td><td>8,973</td><td>₹29,164,027.49</td><td>₹45.08</td><td>228 (4)</td><td>-₹119,917.87</td><td>-₹13.36</td></tr>
-    <tr><td>Gurugram</td><td>5,239</td><td>₹17,017,372.66</td><td>₹44.85</td><td>228 (4)</td><td>-₹289,421.90</td><td>-₹55.24</td></tr>
-    <tr><td>Hyderabad</td><td>5,061</td><td>₹16,815,852.52</td><td>₹47.12</td><td>228 (4)</td><td>-₹285,900.42</td><td>-₹56.49</td></tr>
-    <tr><td><strong>Total Night</strong></td><td><strong>29,343</strong></td><td><strong>₹95,121,024.41</strong></td><td><strong>₹45.87</strong></td><td><strong>912 (16)</strong></td><td><strong>-₹751,693.05</strong></td><td><strong>-₹25.62</strong></td></tr>
+    <tr><th>Pipeline Stage</th><th class="num">Rows Before</th><th class="num">Rows After</th><th class="num">Affected</th><th>Remediation &amp; Validation Notes</th></tr>
+    <tr><td><code>normalize_timestamps</code></td><td class="num">340,249</td><td class="num">340,249</td><td class="num">102,224</td><td>Converted 102,224 <code>legacy_pos</code> UTC timestamps (+05:30 IST); parsed 238,025 <code>app</code> IST rows</td></tr>
+    <tr><td><code>standardize_cities</code></td><td class="num">340,249</td><td class="num">340,249</td><td class="num">102,359</td><td>Trimmed whitespace and mapped 13 raw city variants to 4 canonical cities</td></tr>
+    <tr><td><code>deduplicate_orders</code></td><td class="num">340,249</td><td class="num">336,547</td><td class="num">3,702</td><td>Removed 3,702 duplicate <code>order_id</code>s (3,477 DELIVERED, 123 REFUNDED, 102 CANCELLED)</td></tr>
+    <tr><td><code>exclude_test_orders</code></td><td class="num">336,547</td><td class="num">335,647</td><td class="num">900</td><td>Excluded 900 distinct QA orders (917 raw rows, <code>C_TEST_QA</code>)</td></tr>
+    <tr><td><code>split_order_statuses</code></td><td class="num">335,647</td><td class="num">316,981</td><td class="num">18,666</td><td>Retained 316,981 DELIVERED; linked 10,005 <code>-R</code> REFUNDS (100% matched) &amp; 8,661 CANCELLED</td></tr>
   </table>
-  <p>Store-night fixed costs total <strong>₹2,097,600</strong> (912 × ₹2,300), explicitly retaining 16 zero-order store-nights on 23 Nov (₹36,800). Actual store demand (32.17 orders/night) trails the 50.14 break-even threshold across all 16 stores. All 12 business questions passed 100% Python-vs-SQLite parity.</p>
 
-  <h2>3. Phase 3 — Free Delivery Experiment Readout (42,000 Assigned Users)</h2>
+  <h2>2. Phase 2 — Unit Economics &amp; City Night Profitability (Since Launch)</h2>
   <table>
-    <tr><th>Metric</th><th>Free Delivery (21,098)</th><th>Control (20,902)</th><th>Diff (95% CI)</th><th>Rel Lift</th><th>p-value</th></tr>
-    <tr><td>Night Conversion (%)</td><td>21.53%</td><td>21.18%</td><td>+0.35 pp (-0.43 to +1.14)</td><td>+1.67%</td><td>0.3773 (NS)</td></tr>
-    <tr><td>Night Orders / User</td><td>0.7467</td><td>0.6501</td><td>+0.0966 (+0.0672 to +0.1258)</td><td>+14.85%</td><td>0.0002 (Sig)</td></tr>
-    <tr><td>Night AOV (Cluster)</td><td>₹475.54</td><td>₹474.54</td><td>+₹0.99 (-₹4.27 to +₹6.23)</td><td>+0.21%</td><td>0.7003 (NS)</td></tr>
-    <tr><td>Night Var CM / User</td><td>₹25.71</td><td>₹38.44</td><td>-₹12.73 (-₹14.41 to -₹11.10)</td><td>-33.13%</td><td>0.0002 (Sig)</td></tr>
-    <tr><td>Day Orders / User</td><td>3.4539</td><td>3.4213</td><td>+0.0326 (-0.0263 to +0.0895)</td><td>+0.95%</td><td>0.2651 (NS)</td></tr>
+    <tr><th>City</th><th class="num">Night Orders</th><th class="num">Net GMV (All Hours)</th><th class="num">Night Var CM / Ord</th><th class="num">Store-Nights (Zero)</th><th class="num">Night Net CM</th><th class="num">Night CM / Ord</th><th class="num">Actual / BE</th></tr>
+    <tr><td>Bengaluru</td><td class="num">10,070</td><td class="num">₹32,123,771.74</td><td class="num">₹46.47</td><td class="num">228 (4)</td><td class="num">-₹56,452.86</td><td class="num">-₹5.61</td><td class="num">44.2 / 49.5</td></tr>
+    <tr><td>Mumbai</td><td class="num">8,973</td><td class="num">₹29,164,027.49</td><td class="num">₹45.08</td><td class="num">228 (4)</td><td class="num">-₹119,917.87</td><td class="num">-₹13.36</td><td class="num">39.4 / 51.0</td></tr>
+    <tr><td>Gurugram</td><td class="num">5,239</td><td class="num">₹17,017,372.66</td><td class="num">₹44.85</td><td class="num">228 (4)</td><td class="num">-₹289,421.90</td><td class="num">-₹55.24</td><td class="num">23.0 / 51.3</td></tr>
+    <tr><td>Hyderabad</td><td class="num">5,061</td><td class="num">₹16,815,852.52</td><td class="num">₹47.12</td><td class="num">228 (4)</td><td class="num">-₹285,900.42</td><td class="num">-₹56.49</td><td class="num">22.2 / 48.8</td></tr>
+    <tr style="font-weight:700;background:#F8FAFC;"><td>Total Night</td><td class="num">29,343</td><td class="num">₹95,121,024.41</td><td class="num">₹45.87</td><td class="num">912 (16)</td><td class="num">-₹751,693.05</td><td class="num">-₹25.62</td><td class="num">32.2 / 50.1</td></tr>
   </table>
-  <p>Weekly lift decayed monotonically from <strong>+36.57%</strong> (Week 1) to <strong>-0.03%</strong> (Week 8; slope -4.26 pp/week, <em>p</em>=0.0022). No daytime cannibalisation was detected.</p>
+  <p style="margin:3px 0 0 0;">All 12 business questions in <code>questions.md</code> achieved 100% parity between Python and SQLite. Store-night fixed costs total <strong>₹2,097,600</strong> (912 × ₹2,300 across 28 Sep–23 Nov 2026), explicitly retaining all <strong>16 zero-order store-nights on 23 Nov (₹36,800)</strong> across store, city, hour-band, and company reconciliations.</p>
 
-  <h2>4. Phase 4 &amp; 5 — Dashboard, QA &amp; Reproducibility</h2>
-  <p>Built a 7-page dark-theme Streamlit + Plotly + DuckDB dashboard (<code>app.py</code>), 1-page CFO Memo (<code>report/CFO_MEMO.pdf</code>), and honest AI Usage Log (<code>report/AI_USAGE_LOG.md</code>). Full test suite (<code>python -m unittest discover -s tests -v</code>) passes <strong>26/26 tests</strong>.</p>
+  <div class="footer">
+    <span>Zippto Night Owl · Phase 1–2 Data Hygiene &amp; Unit Economics</span>
+    <span>Page 1 of 2</span>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page-break"></div>
+
+  <div class="header">
+    <div>
+      <h1>Zippto Night Owl — Experiment Readout, Dashboard &amp; QA</h1>
+      <div class="sub">42,000 Experiment-Assigned Customers · Eight Complete Weeks (28 Sep–22 Nov) + Partial 23 Nov</div>
+    </div>
+    <div style="font-size:8pt;color:#475569;text-align:right;">26 December 2026</div>
+  </div>
+
+  <h2>3. Phase 3 — Free Delivery Experiment Readout (M4)</h2>
+  <p style="margin:3px 0 5px 0;">Allocation was 50.23% vs. 49.77% (21,098 treatment vs. 20,902 control; <em>p</em>=0.3389); city mix was balanced (<em>p</em>=0.4925), with small baseline differences in pre-launch activity (+1.05 pp, SMD=+0.031) verified via HC1 OLS adjustment. Reported p-values are unadjusted for multiple outcome comparisons.</p>
+  <table>
+    <tr><th>Outcome Metric</th><th>Tier</th><th class="num">Free Delivery</th><th class="num">Control</th><th>Diff (95% CI)</th><th class="num">Rel Lift</th><th class="num">p-value</th></tr>
+    <tr><td>Night Conversion (%)</td><td>Primary</td><td class="num">21.53%</td><td class="num">21.18%</td><td>+0.35 pp (-0.43 to +1.14)</td><td class="num">+1.67%</td><td class="num">0.3773 (NS)</td></tr>
+    <tr><td>Night Orders / Assigned User</td><td>Primary</td><td class="num">0.7467</td><td class="num">0.6501</td><td>+0.0966 (+0.0672 to +0.1258)</td><td class="num">+14.85%</td><td class="num">0.0002 (Sig)</td></tr>
+    <tr><td>Night Variable CM / Assigned User</td><td>Primary</td><td class="num">₹25.71</td><td class="num">₹38.44</td><td>-₹12.73 (-₹14.41 to -₹11.10)</td><td class="num">-33.13%</td><td class="num">0.0002 (Sig)</td></tr>
+    <tr><td>Night GMV / Assigned User (ITT Spend)</td><td>Secondary</td><td class="num">₹355.09</td><td class="num">₹308.51</td><td>+₹46.57 (+₹32.36 to +₹60.98)</td><td class="num">+15.10%</td><td class="num">0.0002 (Sig)</td></tr>
+    <tr><td>Night AOV (Conditional Cluster Ratio)</td><td>Exploratory</td><td class="num">₹475.54</td><td class="num">₹474.54</td><td>+₹0.99 (-₹4.27 to +₹6.23)</td><td class="num">+0.21%</td><td class="num">0.7003 (NS)</td></tr>
+    <tr><td>Day Orders / Assigned User</td><td>Exploratory</td><td class="num">3.4539</td><td class="num">3.4213</td><td>+0.0326 (-0.0263 to +0.0895)</td><td class="num">+0.95%</td><td class="num">0.2651 (NS)</td></tr>
+    <tr><td>Total Orders / Assigned User</td><td>Exploratory</td><td class="num">4.2006</td><td class="num">4.0714</td><td>+0.1292 (+0.0628 to +0.1961)</td><td class="num">+3.17%</td><td class="num">0.0004 (Sig)</td></tr>
+    <tr><td>Total Variable CM / Assigned User</td><td>Exploratory</td><td class="num">₹354.37</td><td class="num">₹362.12</td><td>-₹7.75 (-₹14.07 to -₹1.54)</td><td class="num">-2.14%</td><td class="num">0.0144 (Sig)</td></tr>
+  </table>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Weekly Novelty &amp; Cannibalisation Findings</h3>
+      <ul>
+        <li><strong>Generally Declining Lift:</strong> Weekly lift moved from +36.57% (W1) and +27.19% (W2) with rebounds in Weeks 4 (+14.42%) and 6 (+12.51%) to a <strong>Week 8 point estimate of -0.03% (95% CI: -7.4% to +7.8%)</strong>; linear slope -4.26 pp/week (<em>p</em>=0.0022).</li>
+        <li><strong>No Daytime Cannibalisation:</strong> Exploratory day orders (+0.95%, <em>p</em>=0.2651 unadjusted; <em>p</em>=0.1121 HC1 OLS adjusted) showed no negative substitution.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Methodological Disclosures</h3>
+      <ul>
+        <li><strong>Conditional AOV:</strong> Night AOV conditions on converted night users (4,542 vs. 4,426); non-significant conversion does not eliminate potential post-treatment selection bias.</li>
+        <li><strong>Fixed Costs vs. Variable Arm Comparison:</strong> Shared ₹2,097,600 store-night costs are evaluated at the service/city level rather than attributed causally to one arm.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>4. Phase 4 &amp; 5 — Interactive Dashboard, CFO Recommendation &amp; QA</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Live BI Dashboard &amp; Architecture</h3>
+      <ul>
+        <li><strong>Live URL:</strong> https://nightowl-zipto.streamlit.app/</li>
+        <li><strong>GitHub Repo:</strong> github.com/Rudrakshgupta22/Nightowl-Zippto</li>
+        <li><strong>Stack:</strong> 7-page dark-theme Streamlit + Plotly dashboard (<code>app.py</code>) with global filters, zero-order preservation, and DuckDB <em>City → Store → Orders</em> drill-down (SQLite used for batch Phase 1–2 SQL validation).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>CFO Decision &amp; Quality Assurance</h3>
+      <ul>
+        <li><strong>Recommendation:</strong> End blanket free delivery; suspend Hyderabad &amp; Gurugram night shifts (assuming ₹2,300/night avoidable cost); test MOV-gated hypotheses in Bengaluru &amp; Mumbai.</li>
+        <li><strong>Proposed Decision Rule:</strong> Re-expand only if incremental variable CM/user vs. paid control is positive with a 95% CI excluding zero, variable CM ≥ ₹55/order, and store-night demand ≥ 50 for 4+ weeks.</li>
+        <li><strong>Automated QA:</strong> <strong>26 / 26</strong> tests pass (<code>unittest</code> across Phases 1–4) + honest AI log (<code>AI_USAGE_LOG.md</code>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Zippto Night Owl · Phase 3–5 Experiment Readout, Dashboard &amp; Governance</span>
+    <span>Page 2 of 2</span>
+  </div>
 </body>
 </html>
